@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config RSI_UNIT_TESTS
+	tristate "RSI 91x Unit Tests"
+	depends on RSI_91X && KUNIT
+	default n
+	help
+	  This enables unit tests for the RSI 91x wireless driver.
+	  The tests use the KUnit framework to verify driver functionality.
+	  
+	  Select M to build as a module, or Y to build into the kernel.
+	  
+	  If unsure, say N.
+
+config RSI_UNIT_TESTS_CORE
+	bool "RSI Core functionality tests"
+	depends on RSI_UNIT_TESTS
+	default y
+	help
+	  Enable unit tests for core driver functionality including
+	  packet processing, queue management, and state machines.
+
+config RSI_UNIT_TESTS_MAC80211
+	bool "RSI MAC80211 interface tests"
+	depends on RSI_UNIT_TESTS
+	default y
+	help
+	  Enable unit tests for MAC80211 interface functionality.
+
+config RSI_UNIT_TESTS_MGMT
+	bool "RSI Management frame tests"
+	depends on RSI_UNIT_TESTS
+	default y
+	help
+	  Enable unit tests for management frame processing.
+
+config RSI_UNIT_TESTS_HAL
+	bool "RSI Hardware Abstraction Layer tests"
+	depends on RSI_UNIT_TESTS
+	default y
+	help
+	  Enable unit tests for hardware abstraction layer.
